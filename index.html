@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمایشگاه تعاملی زمین‌شناسی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#123047;--teal:#0e9f9a;--mint:#dff7ee;--lime:#d9f36a;--coral:#ff796b;--cream:#fffaf0;--ink:#1d3443;--muted:#67808b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#f1f7f4;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0}.screen{display:none;min-height:100vh}.screen.active{display:block}.hidden{display:none!important}
+.home{background:radial-gradient(circle at 78% 20%,#2d6d7a,transparent 28%),linear-gradient(140deg,#102b43,#12606b);color:white;padding:25px 5vw 55px;min-height:100vh;overflow:hidden}.bar{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:20px;font-weight:900}.logo b{color:var(--lime)}.pill{border:1px solid #ffffff55;padding:7px 13px;border-radius:30px;font-size:12px}.hero{max-width:1150px;margin:55px auto 0;display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center}.kicker{color:var(--lime);font-weight:800}.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.25;margin:12px 0}.hero h1 span{color:var(--lime)}.hero p{line-height:2;color:#d9eaed;max-width:570px}.formbox{max-width:480px;background:#ffffff13;border:1px solid #ffffff40;border-radius:22px;padding:20px;margin-top:22px;backdrop-filter:blur(8px)}label{display:block;font-size:13px;margin:0 0 6px}.formbox input,.formbox select{width:100%;padding:12px;border:0;border-radius:11px;background:#fff;color:#17384b;margin-bottom:12px;outline:2px solid transparent}.formbox input:focus,.formbox select:focus{outline-color:var(--lime)}.mainbtn{background:var(--lime);color:#16394b;font-weight:900;padding:13px 20px;border-radius:12px;width:100%;box-shadow:0 5px 0 #91b43c}.err{color:#ffd2cd;min-height:22px;font-size:12px}.scene{height:360px;position:relative;display:grid;place-items:center}.globe{height:190px;width:190px;border-radius:50%;display:grid;place-items:center;font-size:90px;background:radial-gradient(circle at 30% 25%,#dff9a6,#31b5a2 45%,#145b76 78%);box-shadow:0 0 70px #5be0c477}.orbit{position:absolute;width:310px;height:310px;border:1px dashed #c9f5dc77;border-radius:50%;animation:spin 30s linear infinite}.labicon{position:absolute;font-size:42px;background:#ffffff20;border:1px solid #ffffff44;border-radius:17px;padding:10px}.i1{top:12px;right:35px}.i2{bottom:20px;left:25px}.i3{top:95px;left:0}.i4{bottom:20px;right:25px}@keyframes spin{to{transform:rotate(360deg)}}
+.wrap{max-width:1120px;margin:auto;padding:28px 4vw}.headrow{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.welcome{background:white;border-radius:30px;padding:9px 14px;font-size:13px;box-shadow:0 5px 20px #17364a12}.heading{font-size:clamp(27px,4vw,40px);margin:7px 0}.sub{color:var(--muted);line-height:1.8}.topicgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}.topic{border-radius:25px;padding:24px;min-height:220px;position:relative;overflow:hidden;box-shadow:0 12px 30px #17364a12}.topic.one{background:#173f54;color:white}.topic.two{background:#d9f4ed;color:#173f54}.topic h3{font-size:25px;margin:8px 0}.topic p{line-height:1.8;max-width:75%}.topic .big{position:absolute;left:16px;bottom:-12px;font-size:95px;opacity:.65}.topic button{padding:10px 18px;border-radius:11px;background:var(--lime);font-weight:800;color:#16394b}.topic.two button{background:#0e928d;color:white}
+.topicbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.back{background:#fff;border-radius:11px;padding:10px 14px;font-weight:700;color:var(--navy);box-shadow:0 3px 12px #16394b12}.starsTotal{background:#fff3c8;padding:9px 14px;border-radius:30px;font-weight:800}.stagegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:24px}.stage{background:white;border:2px solid transparent;border-radius:20px;padding:19px;text-align:right;box-shadow:0 8px 22px #17364a0c;transition:.2s;position:relative}.stage:hover{transform:translateY(-3px);border-color:#9bd8c6}.stage .emoji{font-size:40px}.stage h3{margin:8px 0 4px}.stage p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.stage .status{position:absolute;left:14px;top:15px;font-size:23px}.stage.done{background:#f0f9e3;border-color:#b4d86c}.tag{display:inline-block;margin-top:12px;background:#e8f4f1;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:800}
+.gamewrap{max-width:950px;margin:auto;padding:22px 4vw 45px}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gameprogress{font-size:13px;color:var(--muted)}.track{height:9px;background:#dce9e4;border-radius:20px;margin:17px 0 24px;overflow:hidden}.track span{height:100%;display:block;background:linear-gradient(90deg,#0da69c,#c5df54);width:0;transition:.3s}.gamecard{background:white;border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #17364a10}.gamecard h2{margin:5px 0 8px;font-size:clamp(24px,4vw,34px)}.gamecard .desc{color:var(--muted);line-height:1.9;margin-top:0}.mission{background:#eef8f3;border-right:4px solid var(--teal);border-radius:12px;padding:12px 15px;line-height:1.8;margin:17px 0}.playarea{background:#f6faf8;border:1px solid #dcebe5;border-radius:18px;padding:18px;min-height:190px}.choicegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{background:white;border:2px solid #d8e7e1;border-radius:13px;padding:14px;font-weight:700;color:var(--ink);min-height:55px}.choice:hover{border-color:var(--teal)}.choice.selected{border-color:var(--teal);background:#dff7ee}.choice.correct{border-color:#7bbd39;background:#eff9df}.choice.wrong{border-color:#e9877c;background:#fff0ee}.actionrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.action{padding:12px 20px;border-radius:12px;background:var(--navy);color:white;font-weight:800}.action.alt{background:#e8f2ef;color:#24495a}.feedback{min-height:27px;font-weight:700;margin-top:12px}.feedback.good{color:#39832a}.feedback.bad{color:#c45c4f}
+.puzzle{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:15px 0}.piece{background:#d8f3eb;border:2px dashed #149a91;border-radius:12px;padding:15px 18px;font-size:20px;font-weight:900;cursor:grab;user-select:none}.piece.dragging{opacity:.45}.dropzone{min-width:110px;min-height:58px;border:2px dashed #9cbdb2;border-radius:12px;padding:9px;background:white;display:inline-flex;justify-content:center;align-items:center;font-weight:800}.dropzone.over{background:#e4f6ed;border-color:#0e9f9a}.dropzone.filled{border-style:solid;background:#e7f6ec}.dropzone.bad{border-color:#e9877c;background:#fff0ee}
+.visual{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:35px;padding:10px}.visual .block{background:#d9eee8;border-radius:12px;padding:12px;font-size:17px;font-weight:800}.slider{width:min(420px,100%);accent-color:#0e9f9a}.finish{text-align:center;padding:25px}.finish .starbig{font-size:75px;animation:pop .5s ease}.finish h2{color:#287b37}@keyframes pop{0%{transform:scale(.3)}80%{transform:scale(1.2)}100%{transform:scale(1)}}
+.teacher{background:linear-gradient(145deg,#eaf5f1,#fff9e9);min-height:100vh}.teacherbox{background:white;border-radius:22px;padding:20px;box-shadow:0 10px 30px #17364a10;overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:right;padding:12px;border-bottom:1px solid #e6efeb}th{background:#eaf7f1}td .stars{color:#d39b00;letter-spacing:2px}.empty{text-align:center;padding:35px;color:var(--muted)}
+@media(max-width:700px){.hero{grid-template-columns:1fr;margin-top:30px}.scene{height:245px;grid-row:1}.globe{width:145px;height:145px;font-size:68px}.orbit{width:230px;height:230px}.topicgrid,.stagegrid{grid-template-columns:1fr}.topic{min-height:205px}.topic p{max-width:80%}.choicegrid{grid-template-columns:1fr 1fr}.gamewrap{padding-top:15px}.hero{gap:4px}}
+</style></head>
+<body>
+<section id="home" class="screen active home">
+ <div class="bar"><div class="logo">🧪 آزمایشگاه <b>زمین‌شناسی</b></div><div class="pill">یادگیری با بازی · پایه نهم</div></div>
+ <div class="hero">
+  <div><div class="kicker">ماجراجویی علمی شروع شد!</div><h1>زمین را کشف کن؛<br><span>ستاره جمع کن!</span></h1><p>وارد آزمایشگاه شو، بازی‌های علمی را انجام بده و با هر مأموریت موفق یک قدم به دانشمند شدن نزدیک‌تر شو.</p>
+   <form class="formbox" id="loginForm"><label>نام</label><input id="first" placeholder="نام دانش‌آموز" autocomplete="given-name"><label>نام خانوادگی</label><input id="last" placeholder="نام خانوادگی" autocomplete="family-name"><label>شماره کلاس</label><select id="cls"><option value="">انتخاب کلاس</option><option>۹۰۱</option><option>۹۰۲</option><option>۹۰۳</option></select><div class="err" id="loginErr"></div><button class="mainbtn">ورود به آزمایشگاه ←</button><p style="font-size:12px;color:#d9eaed;margin:12px 0 0">ورود معلم: رمز را در کادر «نام» وارد کنید.</p></form>
+  </div>
+  <div class="scene"><div class="orbit"></div><div class="globe">🌍</div><div class="labicon i1">🧪</div><div class="labicon i2">🔬</div><div class="labicon i3">⚗️</div><div class="labicon i4">🧭</div></div>
+ </div>
+</section>
+<section id="menu" class="screen"><div class="wrap"><div class="headrow"><div><div class="kicker" style="color:#0e9f9a">خوش آمدی دانشمند کوچک!</div><h1 class="heading">موضوع آزمایش را انتخاب کن</h1></div><div class="welcome" id="who"></div></div>
+ <div class="topicgrid"><article class="topic one"><div>آزمایشگاه ۰۱ · چهار بازی</div><h3>🌋 زمین‌ساخت ورقه‌ای</h3><p>ورقه‌های سنگ‌کره را بشناس، آن‌ها را کنار هم قرار بده و راز حرکت قاره‌ها را کشف کن.</p><button onclick="openTopic('tectonic')">ورود به بازی‌ها ←</button><div class="big">🧩</div></article><article class="topic two"><div>آزمایشگاه ۰۲ · چهار بازی</div><h3>🌊 گسترش بستر اقیانوس‌ها</h3><p>کف اقیانوس را بساز، نوارهای مغناطیسی را مرتب کن و شواهد علمی را پیدا کن.</p><button onclick="openTopic('ocean')">ورود به بازی‌ها ←</button><div class="big">🐚</div></article></div>
+ <p class="sub" style="margin-top:24px">⭐ ستاره‌های تو: <b id="menuStars">۰ از ۸</b></p></div></section>
+<section id="stages" class="screen"><div class="wrap"><div class="topicbar"><button class="back" onclick="show('menu')">→ بازگشت</button><div class="starsTotal" id="topicStars"></div></div><h1 class="heading" id="stagesTitle"></h1><p class="sub">برای ورود به هر بازی روی کارت آن کلیک کن. هر بازی دو مأموریت دارد؛ هر دو را درست انجام بده تا یک ستاره بگیری.</p><div class="stagegrid" id="stageGrid"></div></div></section>
+<section id="game" class="screen"><div class="gamewrap"><div class="gamehead"><button class="back" onclick="backStages()">→ بازگشت به بازی‌ها</button><div class="gameprogress" id="gameProgress"></div></div><div class="track"><span id="trackFill"></span></div><div class="gamecard" id="gameCard"></div></div></section>
+<section id="teacher" class="screen teacher"><div class="wrap"><div class="topicbar"><button class="back" onclick="show('home')">خروج از دریچه معلم</button><div class="starsTotal">🔐 پنل معلم</div></div><h1 class="heading">گزارش عملکرد دانش‌آموزان</h1><p class="sub">فهرست دانش‌آموزانی که حداقل یک ستاره گرفته‌اند، در این مرورگر ثبت شده است.</p><div class="teacherbox"><div id="teacherContent"></div></div></div></section>
+<script>
+const games_placeholder = null;
+const games={
+tectonic:[
+{title:'پازل قاره‌ها',icon:'🧩',desc:'قاره‌ها زمانی به هم پیوسته بودند. قطعه‌ها را طوری کنار هم قرار بده که شکل یک ابرقاره را بسازند.',missions:[
+{type:'order',q:'قطعه‌های پازل را به ترتیب درست کنار هم بچین:',items:['آفریقا','آمریکای جنوبی','آمریکای شمالی'],answer:['آمریکای شمالی','آفریقا','آمریکای جنوبی'],hint:'به شکل ساحل شرقی آمریکای جنوبی و ساحل غربی آفریقا دقت کن.'},
+{type:'choice',q:'کدام شباهت، یکی از سرنخ‌های وگنر برای جابه‌جایی قاره‌ها بود؟',options:['جور درآمدن شکل کناره‌ی بعضی قاره‌ها','یکسان بودن آب‌وهوای همه قاره‌ها','برابر بودن اندازه‌ی همه اقیانوس‌ها'],answer:0,hint:'به کناره‌های آفریقا و آمریکای جنوبی فکر کن.'}
+]},
+{title:'حرکت ورقه‌ها',icon:'↔️',desc:'مدل ساده‌ای از حرکت ورقه‌ها را بررسی کن و نوع مرز را تشخیص بده.',missions:[
+{type:'choice',q:'وقتی دو ورقه از هم دور می‌شوند، مرز آن‌ها چه نام دارد؟',options:['همگرا','واگرا','امتدادلغز'],answer:1,hint:'واژه‌ی واگرا یعنی دورشونده.'},
+{type:'choice',q:'در مرز امتدادلغز، ورقه‌ها چه حرکتی دارند؟',options:['کنار هم می‌لغزند','از هم دور می‌شوند','یکی حتماً زیر دیگری می‌رود'],answer:0,hint:'حرکت اصلی در امتداد مرز و در کنار یکدیگر است.'}
+]},
+{title:'برخورد ورقه‌ها',icon:'⛰️',desc:'دو ورقه را به هم نزدیک کن و پیامدهای برخورد را بشناس.',missions:[
+{type:'choice',q:'برخورد دو ورقه‌ی قاره‌ای می‌تواند چه چیزی بسازد؟',options:['رشته‌کوه','پشته‌ی میان‌اقیانوسی','دشت نمکی'],answer:0,hint:'فشار باعث چین‌خوردگی و بالا آمدن پوسته می‌شود.'},
+{type:'choice',q:'در فرورانش، معمولاً چه اتفاقی می‌افتد؟',options:['یک ورقه به زیر ورقه‌ی دیگر می‌رود','هر دو ورقه ناپدید می‌شوند','اقیانوس فوراً خشک می‌شود'],answer:0,hint:'به فرو رفتن یک صفحه در زیر صفحه‌ی دیگر فکر کن.'}
+]},
+{title:'آزمایش مرزها',icon:'🧪',desc:'با مدل کاغذی، حرکت ورقه‌ها و ساخت پوسته‌ی جدید را شبیه‌سازی کن.',missions:[
+{type:'choice',q:'در مرز واگرا، مواد داغ گوشته ممکن است چه کنند؟',options:['بالا بیایند و سرد شوند','به مرکز زمین سقوط کنند','به آب تبدیل شوند'],answer:0,hint:'بالا آمدن مواد و سردشدن آن‌ها پوسته‌ی تازه می‌سازد.'},
+{type:'choice',q:'کدام مورد از پیامدهای حرکت ورقه‌هاست؟',options:['زمین‌لرزه و کوه‌زایی','تغییر مدار زمین','خاموش شدن خورشید'],answer:0,hint:'حرکت و اصطکاک ورقه‌ها می‌تواند زمین‌لرزه ایجاد کند.'}
+]}
+],
+ocean:[
+{title:'کارخانه‌ی پوسته‌سازی',icon:'🌋',desc:'در پشته‌ی میان‌اقیانوسی، پوسته‌ی تازه چگونه ساخته می‌شود؟',missions:[
+{type:'choice',q:'مواد مذاب در کدام ناحیه بالا می‌آیند و پوسته‌ی اقیانوسی تازه می‌سازند؟',options:['پشته‌ی میان‌اقیانوسی','مرکز قاره','ساحل شنی'],answer:0,hint:'این ناحیه یک رشته‌کوه زیرآبی است.'},
+{type:'order',q:'مراحل ساخت پوسته‌ی تازه را مرتب کن:',items:['بالا آمدن ماگما','سرد شدن مواد','تشکیل سنگ و پوسته‌ی تازه'],answer:['بالا آمدن ماگما','سرد شدن مواد','تشکیل سنگ و پوسته‌ی تازه'],hint:'اول مواد مذاب بالا می‌آیند و بعد سرد می‌شوند.'}
+]},
+{title:'نوارهای کاغذی',icon:'📜',desc:'مدل گسترش بستر اقیانوس را با بیرون آمدن نوارها از مرکز کامل کن.',missions:[
+{type:'choice',q:'در مدل نوار کاغذی، شکاف وسط جعبه نشان‌دهنده‌ی چیست؟',options:['محور پشته‌ی میان‌اقیانوسی','گودال اقیانوسی','ساحل قاره'],answer:0,hint:'پوسته‌ی تازه در نزدیکی محور پشته ساخته می‌شود.'},
+{type:'choice',q:'با ساخته شدن پوسته‌ی جدید، پوسته‌های قدیمی‌تر چه می‌شوند؟',options:['به دو طرف دور می‌شوند','همه به مرکز می‌آیند','به بخار تبدیل می‌شوند'],answer:0,hint:'ساخته شدن پوسته‌ی جدید، بخش‌های قبلی را به طرفین می‌راند.'}
+]},
+{title:'راز مغناطیس',icon:'🧲',desc:'نوارهای مغناطیسی کف اقیانوس را بشناس و شاهد درست را پیدا کن.',missions:[
+{type:'choice',q:'کانی‌های مغناطیسی هنگام سرد شدن گدازه چه چیزی را ثبت می‌کنند؟',options:['جهت میدان مغناطیسی زمین','رنگ آب اقیانوس','سرعت باد'],answer:0,hint:'این کانی‌ها مانند قطب‌نمای کوچکی عمل می‌کنند.'},
+{type:'choice',q:'الگوی نوارهای مغناطیسی در دو سوی پشته چگونه است؟',options:['تقریباً قرینه','کاملاً تصادفی','فقط در یک طرف وجود دارد'],answer:0,hint:'الگوی نوارها در دو طرف پشته حالت آینه‌ای دارد.'}
+]},
+{title:'سنگ‌های جوان و پیر',icon:'⌛',desc:'سن سنگ‌ها را از نزدیک پشته تا دوردست تشخیص بده.',missions:[
+{type:'choice',q:'سنگ‌های کف اقیانوس نزدیک پشته معمولاً چه سنی دارند؟',options:['جوان‌تر','قدیمی‌تر','همیشه هم‌سن سنگ‌های دور'],answer:0,hint:'پوسته‌ی جدید همان‌جا ساخته می‌شود.'},
+{type:'choice',q:'هرچه از پشته دورتر شویم، سن سنگ‌های کف اقیانوس معمولاً چه می‌شود؟',options:['بیشتر می‌شود','کمتر می‌شود','هیچ تغییری نمی‌کند'],answer:0,hint:'سنگ‌ها با گذشت زمان از محل ساخته شدن دور می‌شوند.'}
+]}
+]};
+
+let student=null,studentId=null,studentToken=null,serverCompleted={},topic='tectonic',gameIndex=0,missionIndex=0,answers=[],orderChosen=[];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+async function api(url, options={}) {
+  const response = await fetch(url, {credentials:'same-origin', headers:{'Content-Type':'application/json', ...(studentToken?{'x-student-token':studentToken}:{}), ...(options.headers||{})}, ...options});
+  let data={}; try{data=await response.json()}catch(e){}
+  if(!response.ok) throw new Error(data.error || 'ارتباط با سرور برقرار نشد.');
+  return data;
+}
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function starsCount(){return Object.values(serverCompleted).filter(Boolean).length}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ let f=document.getElementById('first').value.trim(),l=document.getElementById('last').value.trim(),c=document.getElementById('cls').value,err=document.getElementById('loginErr');
+ err.textContent='در حال اتصال به سرور...';
+ try{
+  if(f==='6767'){
+   await api('/api/teacher/login',{method:'POST',body:JSON.stringify({pin:f})});
+   document.getElementById('first').value='';document.getElementById('last').value='';document.getElementById('cls').value='';
+   err.textContent='';await teacherPanel();show('teacher');return;
+  }
+  if(!f||!l||!c){err.textContent='نام، نام خانوادگی و کلاس ۹۰۱، ۹۰۲ یا ۹۰۳ را کامل وارد کن.';return}
+  const data=await api('/api/student/login',{method:'POST',body:JSON.stringify({first:f,last:l,cls:c})});
+  student={first:f,last:l,cls:c};studentId=data.studentId;studentToken=data.studentToken;serverCompleted=data.completed||{};
+  document.getElementById('who').textContent=`${f} ${l} · کلاس ${c}`;
+  refreshMenu();show('menu');
+ }catch(error){err.textContent=error.message}
+});
+function refreshMenu(){document.getElementById('menuStars').textContent=fa(starsCount())+' از ۸'}
+function openTopic(t){
+ topic=t;let arr=games[t];
+ document.getElementById('stagesTitle').textContent=t==='tectonic'?'🌋 زمین‌ساخت ورقه‌ای':'🌊 گسترش بستر اقیانوس‌ها';
+ document.getElementById('topicStars').textContent='⭐ ستاره‌های این موضوع: '+fa(arr.filter((g,i)=>serverCompleted[t+'-'+i]).length)+' از ۴';
+ document.getElementById('stageGrid').innerHTML=arr.map((g,i)=>{let done=!!serverCompleted[t+'-'+i];return `<button class="stage ${done?'done':''}" onclick="startGame(${i})"><span class="status">${done?'⭐':'🔒'}</span><div class="emoji">${g.icon}</div><h3>بازی ${fa(i+1)}: ${g.title}</h3><p>${g.desc}</p><span class="tag">${done?'ستاره دریافت شده':'دو مأموریت · یک ستاره'}</span></button>`}).join('');
+ show('stages');
+}
+function startGame(i){gameIndex=i;missionIndex=0;answers=[];orderChosen=[];renderMission();show('game')}
+function backStages(){openTopic(topic)}
+function renderMission(){
+ let g=games[topic][gameIndex],m=g.missions[missionIndex],card=document.getElementById('gameCard'); 
+ document.getElementById('gameProgress').textContent=`${g.title} · مأموریت ${fa(missionIndex+1)} از ۲`;
+ document.getElementById('trackFill').style.width=(missionIndex*50)+'%';
+ let area='';
+ if(m.type==='choice'){area=`<div class="choicegrid">${m.options.map((o,i)=>`<button class="choice" data-i="${i}" onclick="pickChoice(${i})">${o}</button>`).join('')}</div>`}
+ else{orderChosen=[];area=`<p style="text-align:center;font-weight:800">گزینه‌ها را به ترتیب درست انتخاب کن:</p><div class="puzzle" id="orderPool">${m.items.slice().sort(()=>Math.random()-.5).map((o,i)=>`<button class="piece" onclick="choosePiece(this,${JSON.stringify(o).replace(/"/g,'&quot;')})">${o}</button>`).join('')}</div><div style="text-align:center;margin-top:15px">ترتیب تو: <div class="puzzle" id="orderSlots"></div></div><button class="action alt" onclick="resetOrder()">پاک کردن ترتیب</button>`}
+ card.innerHTML=`<div class="kicker" style="color:#0e9f9a">🎯 مأموریت ${fa(missionIndex+1)}</div><h2>${g.icon} ${g.title}</h2><p class="desc">${g.desc}</p><div class="mission">${m.q}</div><div class="playarea">${area}</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actionrow"><button class="action" onclick="checkMission()">بررسی پاسخ ✓</button></div>`;
+}
+function pickChoice(i){document.querySelectorAll('.choice').forEach(b=>b.classList.toggle('selected',Number(b.dataset.i)===i));document.getElementById('feedback').textContent='پاسخت را انتخاب کردی؛ حالا بررسی کن.'}
+function choosePiece(btn,val){if(orderChosen.includes(val))return;orderChosen.push(val);btn.disabled=true;btn.style.opacity='.35';document.getElementById('orderSlots').innerHTML=orderChosen.map((x,i)=>`<span class="piece">${fa(i+1)}. ${x}</span>`).join('')}
+function resetOrder(){orderChosen=[];renderMission()}
+function setFeedback(t,good){let el=document.getElementById('feedback');el.textContent=t;el.className='feedback '+(good?'good':'bad')}
+function checkMission(){
+ let m=games[topic][gameIndex].missions[missionIndex],ok=false;
+ if(m.type==='choice'){let b=document.querySelector('.choice.selected');if(!b){setFeedback('اول یک پاسخ انتخاب کن.',false);return}ok=Number(b.dataset.i)===m.answer}
+ else{ok=orderChosen.length===m.answer.length&&orderChosen.every((x,i)=>x===m.answer[i])}
+ if(!ok){setFeedback('هنوز درست نشده! یک بار دیگر تلاش کن. 💪 '+m.hint,false);return}
+ answers[missionIndex]=true;document.getElementById('trackFill').style.width=((missionIndex+1)*50)+'%';
+ if(missionIndex===0){setFeedback('آفرین! مأموریت اول انجام شد. مأموریت دوم در راه است! ⭐',true);setTimeout(()=>{missionIndex=1;renderMission()},850)}
+ else{awardStar()}
+}
+async function awardStar(){
+ let g=games[topic][gameIndex];
+ try{
+  const result=await api('/api/progress/complete',{method:'POST',body:JSON.stringify({topic,gameIndex})});
+  serverCompleted=result.completed||serverCompleted;refreshMenu();
+  document.getElementById('gameCard').innerHTML=`<div class="finish"><div class="starbig">⭐</div><h2>تبریک! یک ستاره گرفتی!</h2><p>هر دو مأموریت «${g.title}» را با موفقیت انجام دادی.</p><p>تعداد ستاره‌های تو: <b>${fa(starsCount())} از ۸</b></p><button class="action" onclick="backStages()">بازگشت به فهرست بازی‌ها</button></div>`;
+  document.getElementById('trackFill').style.width='100%';document.getElementById('gameProgress').textContent='بازی کامل شد!';
+ }catch(error){setFeedback(error.message,false)}
+}
+async function teacherPanel(){
+ let el=document.getElementById('teacherContent');el.innerHTML='<div class="empty">در حال دریافت گزارش از سرور...</div>';
+ try{
+  const data=await api('/api/teacher/students');
+  let arr=data.students||[];
+  if(!arr.length){el.innerHTML='<div class="empty">هنوز دانش‌آموزی ستاره نگرفته است. وقتی اولین بازی کامل شود، نام او اینجا نمایش داده می‌شود. ⭐</div>';return}
+  el.innerHTML=`<table><thead><tr><th>ردیف</th><th>نام و نام خانوادگی</th><th>کلاس</th><th>ستاره‌ها</th><th>تعداد</th></tr></thead><tbody>${arr.map((s,i)=>`<tr><td>${fa(i+1)}</td><td>${s.first} ${s.last}</td><td>${s.cls}</td><td class="stars">${'⭐'.repeat(s.starCount)}</td><td>${fa(s.starCount)} از ۸</td></tr>`).join('')}</tbody></table><p class="sub">تعداد دانش‌آموزان ثبت‌شده: ${fa(arr.length)}</p>`;
+ }catch(error){el.innerHTML=`<div class="empty">خطا در دریافت گزارش: ${error.message}<br>دوباره از دریچه معلم وارد شوید.</div>`}
+}
+</script></section>
+</body></html>
